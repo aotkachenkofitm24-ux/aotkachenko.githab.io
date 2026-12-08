@@ -1,0 +1,438 @@
+/* Базові налаштування */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1f2d3d;
+  background-color: #f4f5f7;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #ffffff;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Запобігаємо переповненню та стисканню в CSS Grid */
+.content-layout,
+.filters-panel,
+.gallery,
+.card {
+  min-width: 0;
+}
+
+/* Заголовок */
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.site-title {
+  margin: 0;
+  font-weight: 500;
+  color: #22364d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.site-title .amp {
+  color: #e6486b;
+  font-weight: 700;
+}
+
+/* Приховані радіокнопки фільтра */
+.filter-radio {
+  display: none;
+}
+
+/* Кнопки фільтрації */
+.category-filter {
+  display: grid;
+  gap: 10px;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  background-color: #efefef;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  color: #22364d;
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: #e4e4e4;
+}
+
+/* Активна кнопка вибраного фільтра */
+#filter-pie:checked ~ .content-layout .btn-pie,
+#filter-pastry:checked ~ .content-layout .btn-pastry,
+#filter-roll:checked ~ .content-layout .btn-roll,
+#filter-cake:checked ~ .content-layout .btn-cake,
+#filter-cheesecake:checked ~ .content-layout .btn-cheesecake {
+  background-color: #22364d;
+  border-color: #22364d;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Фільтрація без JS: показуємо лише обраний вид */
+#filter-pie:checked ~ .content-layout .gallery .card:not(.card--pie),
+#filter-pastry:checked ~ .content-layout .gallery .card:not(.card--pastry),
+#filter-roll:checked ~ .content-layout .gallery .card:not(.card--roll),
+#filter-cake:checked ~ .content-layout .gallery .card:not(.card--cake),
+#filter-cheesecake:checked ~ .content-layout .gallery .card:not(.card--cheesecake) {
+  display: none;
+}
+
+/* Картка смаколика (Flexbox всередині картки) */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.card__media {
+  width: 100%;
+  overflow: hidden;
+}
+
+.card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.card__body {
+  padding: 12px 14px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #22364d;
+}
+
+.card__title strong {
+  font-weight: 700;
+}
+
+.card__footer {
+  margin-top: auto;
+  border-top: 1px solid #ececec;
+  padding: 10px 14px;
+}
+
+.card__calories {
+  margin: 0;
+  font-size: 14px;
+  color: #2f3e4e;
+}
+
+/* Макетований фільтр калорій */
+.calorie-filter {
+  background-color: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 4px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.calorie-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #22364d;
+  white-space: nowrap;
+}
+
+.range-visual {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.range-track {
+  width: 100%;
+  height: 4px;
+  background-color: #d9dee3;
+  border-radius: 2px;
+}
+
+.range-fill {
+  position: absolute;
+  left: 12%;
+  right: 32%;
+  height: 4px;
+  background-color: #22364d;
+  border-radius: 2px;
+}
+
+.range-thumb {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #22364d;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.range-thumb--start {
+  left: 12%;
+}
+
+.range-thumb--end {
+  left: 68%;
+}
+
+.calorie-label {
+  margin: 0;
+  font-size: 13px;
+  color: #3d4d5c;
+  white-space: nowrap;
+}
+
+/* Футер */
+.footer {
+  margin-top: 24px;
+  padding-top: 12px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.footer__copy {
+  margin: 8px 0 0;
+  color: #475569;
+}
+
+/* =========================================================
+   1. МОБІЛЬНІ ПРИСТРОЇ: 375px – 730px
+   ========================================================= */
+@media (max-width: 730px) {
+  .page {
+    max-width: 730px;
+    padding: 14px 16px 24px;
+  }
+
+  .site-title {
+    font-size: 32px;
+  }
+
+  .calorie-filter {
+    display: none;
+  }
+
+  .category-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin-bottom: 18px;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .card__body,
+  .card__footer {
+    display: none;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .footer__copy {
+    margin: 0;
+  }
+}
+
+/* =========================================================
+   2. ПЛАНШЕТИ: 731px – 1200px
+   ========================================================= */
+@media (min-width: 731px) and (max-width: 1200px) {
+  .page {
+    max-width: 1200px;
+    padding: 20px 28px 28px;
+  }
+
+  .site-title {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .calorie-filter {
+    display: none;
+  }
+
+  .category-filter {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin-bottom: 22px;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card__footer {
+    display: none;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 14px;
+  }
+
+  .footer__copy {
+    margin: 0;
+  }
+}
+
+/* =========================================================
+   3. ДЕСКТОП: більше 1200px
+   ========================================================= */
+@media (min-width: 1201px) {
+  .page {
+    max-width: 1360px;
+    padding: 24px 36px 28px;
+  }
+
+  .header {
+    margin-bottom: 22px;
+  }
+
+  .site-title {
+    font-size: 38px;
+  }
+
+  .content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .gallery {
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .filters-panel {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .category-filter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card__media {
+    width: 100%;
+    height: 150px;
+  }
+
+  .card__img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .card__footer {
+    display: block;
+    margin-top: auto;
+    border-top: 1px solid #e6e6e6;
+    padding: 10px 14px;
+  }
+
+  .card__calories {
+    white-space: nowrap;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #d1d5db;
+    margin-top: 24px;
+    padding-top: 14px;
+  }
+
+  .footer__contacts {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer__copy {
+    margin: 0;
+  }
+}

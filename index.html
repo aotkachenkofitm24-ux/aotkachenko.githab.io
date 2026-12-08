@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тортики &amp; Тістечка — Галерея рецептів</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Заголовок -->
+    <header class="header">
+      <h1 class="site-title">
+        <span>Тортики</span>
+        <span class="amp" aria-hidden="true">&amp;</span>
+        <span>Тістечка</span>
+      </h1>
+    </header>
+
+    <!-- Радіокнопки фільтра (один активний варіант без JS) -->
+    <input type="radio" name="category" id="filter-all" class="filter-radio" checked />
+    <input type="radio" name="category" id="filter-pie" class="filter-radio" />
+    <input type="radio" name="category" id="filter-pastry" class="filter-radio" />
+    <input type="radio" name="category" id="filter-roll" class="filter-radio" />
+    <input type="radio" name="category" id="filter-cake" class="filter-radio" />
+    <input type="radio" name="category" id="filter-cheesecake" class="filter-radio" />
+
+    <!-- Основна сітка контенту (галерея + панель фільтрів на десктопі) -->
+    <div class="content-layout">
+      <!-- Фільтр калорій (відображається та макетується на десктопі згідно з умовою) -->
+      <aside class="filters-panel" aria-label="Фільтри рецептів">
+        <div class="calorie-filter">
+          <p class="calorie-title">Калорії у порції</p>
+          <div class="range-visual" aria-hidden="true">
+            <span class="range-track"></span>
+            <span class="range-fill"></span>
+            <span class="range-thumb range-thumb--start"></span>
+            <span class="range-thumb range-thumb--end"></span>
+          </div>
+          <p class="calorie-label">Від 0 до 400 кКал</p>
+        </div>
+
+        <!-- Кнопки фільтрації за видами виробів -->
+        <nav class="category-filter" aria-label="Фільтр за видами виробів">
+          <label for="filter-pie" class="filter-btn btn-pie">Пиріг</label>
+          <label for="filter-pastry" class="filter-btn btn-pastry">Тістечко</label>
+          <label for="filter-roll" class="filter-btn btn-roll">Рулет</label>
+          <label for="filter-cake" class="filter-btn btn-cake">Торт</label>
+          <label for="filter-cheesecake" class="filter-btn btn-cheesecake">Сирник</label>
+          <label for="filter-all" class="filter-btn btn-reset">Скинути фільтр</label>
+        </nav>
+      </aside>
+
+      <!-- Галерея карток -->
+      <main class="gallery" aria-label="Галерея смаколиків">
+        <!-- 1 -->
+        <article class="card card--cake">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/d9c3a5/3b2818?text=Tort+Smetankovyi"
+              alt="Торт: Сметанковий"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Торт: <strong>Сметанковий</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 265 кКал</p>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card card--pastry">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/e5b8d6/3d2236?text=Tistechko+Mafin"
+              alt="Тістечко: Мафін"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Тістечко: <strong>Мафін</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 305 кКал</p>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card card--cheesecake">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/f6d79b/4a2c0a?text=Syrnyky+Try+Yahody"
+              alt="Сирники: Три ягоди"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Сирники: <strong>Три ягоди</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 450 кКал</p>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card card--cake">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/cfa070/38210c?text=Tort+Smachnyi"
+              alt="Торт: Смачний"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Торт: <strong>Смачний</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 523 кКал</p>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card card--roll">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/b88665/2e190d?text=Rulet+Sviatkovyi"
+              alt="Рулет: Святковий"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Рулет: <strong>Святковий</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 380 кКал</p>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card card--pie">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/e3a89b/471b14?text=Pyrih+Sviato+u+Babusi"
+              alt="Пиріг: Свято у бабусі"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Пиріг: <strong>Свято у бабусі</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 298 кКал</p>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card card--cake">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/6e4730/f7ede2?text=Tort+Vedmedyk"
+              alt="Торт: Ведмедик"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Торт: <strong>Ведмедик</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 600 кКал</p>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card card--pastry">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/f3c6d3/4a1d2c?text=Tistechko+Zyvi+Kvity"
+              alt="Тістечко: Живі квіти"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Тістечко: <strong>Живі квіти</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 438 кКал</p>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card card--pastry">
+          <div class="card__media">
+            <img
+              src="https://placehold.co/600x400/e8e2a3/383512?text=Tistechko+Lymonne+z+Makom"
+              alt="Тістечко: Лимонне з маком"
+              class="card__img"
+            />
+          </div>
+          <div class="card__body">
+            <h2 class="card__title">Тістечко: <strong>Лимонне з маком</strong></h2>
+          </div>
+          <div class="card__footer">
+            <p class="card__calories">Калорії у порції 348 кКал</p>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <!-- Футер (різний вигляд на кожному брейкпоінті) -->
+    <footer class="footer">
+      <div class="footer__contacts">
+        <span class="footer__contacts-label">Контакти:</span>
+        <a href="mailto:tortik@smakota.ua" class="footer__email">
+          <span class="footer__mail-icon" aria-hidden="true">✉</span>
+          tortik@smakota.ua
+        </a>
+      </div>
+      <p class="footer__copy">&copy; 2019 Smakota</p>
+    </footer>
+  </div>
+</body>
+</html>
